@@ -1,0 +1,10 @@
+{{headline}}
+{{meta}}  •  Bukti {{source_list}}
+
+Akun {{user_name}}  •  Login {{action}}
+{{source_ip}}  →  {{destination_ip}}
+
+Langkah investigasi
+{{recommendation_list}}
+
+{{conclusion}}
