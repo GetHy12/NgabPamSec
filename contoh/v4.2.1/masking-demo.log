@@ -1,0 +1,11 @@
+timestamp=2026-01-01T12:00:00Z
+user=lab-user-01
+email=lab-user-01@example.com
+source_ip=192.0.2.1
+host=ws-demo-01.example.com
+
+timestamp=2026-01-01T12:01:00Z
+user=lab-user-02
+email=lab-user-02@example.com
+source_ip=192.0.2.1
+host=ws-demo-01.example.com

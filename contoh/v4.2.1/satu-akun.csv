@@ -1,0 +1,7 @@
+timestamp,provider,event_id,user,src_ip,action
+2026-01-01T12:00:00Z,Microsoft-Windows-Security-Auditing,4625,lab-user-01,192.0.2.1,failed
+2026-01-01T12:01:00Z,Microsoft-Windows-Security-Auditing,4625,lab-user-01,192.0.2.1,failed
+2026-01-01T12:02:00Z,Microsoft-Windows-Security-Auditing,4625,lab-user-01,192.0.2.1,failed
+2026-01-01T12:03:00Z,Microsoft-Windows-Security-Auditing,4625,lab-user-01,192.0.2.1,failed
+2026-01-01T12:04:00Z,Microsoft-Windows-Security-Auditing,4625,lab-user-01,192.0.2.1,failed
+2026-01-01T12:05:00Z,Microsoft-Windows-Security-Auditing,4625,lab-user-01,192.0.2.1,failed

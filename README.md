@@ -1,174 +1,122 @@
-# NgabPamSec v4.0 · Satpam Siber
+# NgabPamSec · Satpam Siber
 
-**Dari log dan screenshot ke draft laporan insiden.** NgabPamSec membantu analis SOC mengecek bukti, menyusun kronologi, dan menulis laporan di browser. Fitur utama bisa dipakai offline. Kalau sudah punya Ollama, kamu juga bisa mendiskusikan alert dengan model yang berjalan di komputer sendiri.
+**Asisten SOC dengan AI lokal untuk Chrome dan Microsoft Edge.** Lampirkan log, ajukan pertanyaan lewat Ollama, lalu buat draft laporan insiden dengan format tim kamu. Fitur **MBG (Masking Bukti Gratis)** juga tersedia di menu **Masking**.
 
-**[Download ZIP untuk Windows](https://github.com/GetHy12/NgabPamSec/releases/download/v4.0/NgabPamSec-v4.0.zip)** · **[Download HTML](https://github.com/GetHy12/NgabPamSec/releases/download/v4.0/NgabPamSec-v4.0.html)** · [Catatan rilis](https://github.com/GetHy12/NgabPamSec/releases/tag/v4.0)
+**[Download ekstensi v4.2.1](https://github.com/GetHy12/NgabPamSec/releases/download/v4.2.1/NgabPamSec-v4.2.1-Extension.zip)** · [Cara pasang](#cara-pasang) · [Hubungkan Ollama](#hubungkan-ollama) · [Coba log dummy](#coba-log-dummy) · [Catatan rilis](https://github.com/GetHy12/NgabPamSec/releases/tag/v4.2.1)
 
-[Mulai pakai](#mulai-pakai) · [Hubungkan Ollama](#hubungkan-ollama) · [Fitur](#fitur) · [Masking](#masking) · [Privasi](#privasi)
+![Tanya AI membaca CSV dan merangkum enam login gagal di enam akun untuk operan shift.](assets/v4.2.1/tanya-ai.png)
 
-![NgabPamSec menampilkan log VPN fiktif di kiri dan jawaban Asisten AI beserta rujukan bukti di kanan.](assets/v4.0/assistant.png)
+*Satu IP, enam login gagal. Apakah targetnya satu akun atau enam akun yang berbeda? Contoh di atas memakai data dummy dan model `llama3.2:3b` di Ollama.*
 
-*Login VPN berhasil pukul 02.14 WIB. Sebelum eskalasi, apa yang perlu dicek? Contoh di atas memakai data fiktif dan model `llama3.2:3b`.*
+## Cara pasang
 
-NgabPamSec berawal dari **MBG (Masking Bukti Gratis)**. Fitur masking masih ada, jadi kamu bisa menyiapkan salinan yang disamarkan sambil mempertahankan bukti asli untuk laporan internal.
+1. Download [NgabPamSec-v4.2.1-Extension.zip](https://github.com/GetHy12/NgabPamSec/releases/download/v4.2.1/NgabPamSec-v4.2.1-Extension.zip) dan ekstrak ke folder tetap.
+2. Ketik `chrome://extensions` di Chrome atau `edge://extensions` di Microsoft Edge.
+3. Aktifkan **Developer mode**, klik **Load unpacked**, lalu pilih folder yang langsung berisi `manifest.json`.
+4. Pin **NgabPamSec** dari menu ekstensi dan klik ikonnya. Biarkan folder hasil ekstrak di tempatnya.
 
-## Download
-
-| Kalau kamu ingin… | Pilih file | Cara menjalankan |
-| --- | --- | --- |
-| Langsung mencoba tanpa instalasi | [NgabPamSec-v4.0.html](https://github.com/GetHy12/NgabPamSec/releases/download/v4.0/NgabPamSec-v4.0.html) | Simpan file lalu buka di Chrome atau Edge terbaru. |
-| Menggunakan Ollama di Windows atau melihat source code | [NgabPamSec-v4.0.zip](https://github.com/GetHy12/NgabPamSec/releases/download/v4.0/NgabPamSec-v4.0.zip) | Ekstrak semua file. Klik dua kali `NgabPamSec.exe` dan biarkan `NgabPamSec.html` di folder yang sama. |
-
-Di [GitHub Releases](https://github.com/GetHy12/NgabPamSec/releases), pilih file dengan nama di atas di bagian **Assets**. Arsip **Source code (zip)** dan **Source code (tar.gz)** yang dibuat otomatis oleh GitHub hanya memuat isi repo. Source aplikasi, petunjuk build, dan hasil pengujian ada di paket `NgabPamSec-v4.0.zip`.
-
-Launcher Windows memakai .NET Framework 4.x dan belum ditandatangani secara digital. Ikuti kebijakan TI di tempat kerja. Untuk menghentikannya, klik kanan ikon NgabPamSec di system tray lalu pilih **Keluar**.
-
-## Mulai pakai
-
-### Coba satu alert VPN
-
-1. Di **Assistant**, pilih **Buat laporan**. Biarkan template di **Otomatis**.
-2. Tempel JSON berikut lalu tekan **Ctrl+Enter**. Kalau ingin mencoba upload file, buka [vpn-demo.json](contoh/vpn-demo.json), klik **Download raw file** di GitHub, lalu pilih **Upload** di Assistant.
-
-```json
-{
-  "event_name": "VPN Login Outside Office Hours",
-  "timestamp": "2026-10-12T02:14:07+07:00",
-  "user": "raka.demo",
-  "src_ip": "192.0.2.25",
-  "dst_ip": "198.51.100.8",
-  "action": "success"
-}
-```
-
-3. Buka **Laporan → Telusuri bukti**. Cocokkan akun `raka.demo`, waktu `02:14:07 +07:00`, IP sumber `192.0.2.25`, IP tujuan `198.51.100.8`, dan aksi `success` dengan log.
-4. Cek jadwal piket, hasil MFA, dan konfirmasi pemilik akun. Status `success` menunjukkan login berhasil. Status ini belum menjawab apakah aksesnya sah.
-5. Edit draft, lalu pilih **Salin laporan**, **TXT**, atau **PDF**. Untuk PDF, pilih **Simpan sebagai PDF** di dialog cetak browser.
-6. Pilih **Simpan arsip** sebelum menutup tab jika ingin melanjutkan nanti. Gunakan **Buka arsip** untuk memuatnya lagi atau **Analisis baru** untuk pindah ke insiden berikutnya.
-
-### Pakai template sendiri
-
-Masuk ke **Library → Template laporan → Baru**. Beri nama **Triage VPN**, salin isi [contoh template](contoh/triage-vpn.txt) ke **Isi template**, lalu klik **Simpan**. Kembali ke **Assistant** dan pilih **Triage VPN** di panel **Laporan**. Variabel seperti `{{user_name}}` dan `{{source_ip}}` akan terisi dari bukti yang terbaca.
+Gunakan Chrome 116 ke atas atau Microsoft Edge terbaru. Kalau kantor membatasi pemasangan ekstensi, hubungi pengelola browser.
 
 <details>
-<summary>Lihat contoh log dan hasil laporan dengan template Triage VPN</summary>
+<summary>Bedanya Extension.zip, Source.zip, dan Source code (zip)</summary>
 
-![Log VPN dan draft laporan dalam mode terang. Laporan mencantumkan sumber, langkah investigasi dan status verifikasi.](assets/v4.0/laporan-desktop.png)
+| File di GitHub Releases | Kegunaan |
+| --- | --- |
+| [NgabPamSec-v4.2.1-Extension.zip](https://github.com/GetHy12/NgabPamSec/releases/download/v4.2.1/NgabPamSec-v4.2.1-Extension.zip) | Pilih ini untuk memasang ekstensi dan memakai Ollama. |
+| [NgabPamSec-v4.2.1-Source.zip](https://github.com/GetHy12/NgabPamSec/releases/download/v4.2.1/NgabPamSec-v4.2.1-Source.zip) | Berisi source aplikasi, HTML mandiri, tujuh contoh input, panduan build dan hasil pengujian. |
+| Source code (zip) / (tar.gz) | Arsip otomatis dari isi repo pada tag tersebut. Untuk instalasi, pilih **Extension.zip**. |
+
+HTML mandiri bisa dipakai untuk Masking dan Tools. Browser bisa membatasi koneksi dari file HTML ke Ollama. Gunakan ikon ekstensi untuk membuka aplikasi dengan dukungan AI.
 
 </details>
-
-### Pakai screenshot, Excel, atau dokumen
-
-| Input | Yang perlu kamu lakukan |
-| --- | --- |
-| Screenshot | Tekan **Ctrl+V** di Assistant atau pilih **Upload**. Cek sel yang ditandai, koreksi bila perlu, tekan **Enter** untuk mengonfirmasi, lalu pilih **Simpan hasil OCR**. Cek juga angka penting yang tidak ditandai. |
-| XLSX atau XLS | Pilih sheet dan baris header, cek preview, lalu klik **Gunakan sheet**. Formula tidak dijalankan. Periksa nilai kosong atau hasil formula yang tersimpan. |
-| Log, CSV, TSV, JSON, JSONL | Buka **Investigation → Validasi** untuk melihat jumlah record yang terbaca. Cek baris yang belum terurai sebelum menyimpulkan hasil. |
-| PDF, DOCX, EML, MSG | Konfirmasi impor teks. Simpan dokumen asli terpisah. Lampiran email tidak ikut dibaca. Untuk halaman scan, ambil screenshot lalu gunakan OCR. |
 
 ## Hubungkan Ollama
 
-**Sudah punya Ollama dan model di PC?** Langsung ikuti langkah di bawah. Kamu bisa menjalankan NgabPamSec lewat launcher Windows tanpa membuka terminal.
+**Tanya AI dan pembuatan laporan baru membutuhkan Ollama dengan model chat yang siap dipakai.** Masking dan Tools tetap bisa digunakan tanpa AI.
 
-1. Buka Ollama di komputer yang sama. Ekstrak ZIP v4.0, lalu jalankan `NgabPamSec.exe`.
-2. Cek nama model di kanan atas. Jika belum muncul, klik **Pilih model → Cari model**, pilih model teks yang sudah terpasang, lalu klik **Selesai**.
-3. Buka ikon roda gigi **Pengaturan → Koneksi Ollama → Uji AI**. **Terdeteksi** berarti aplikasi mengenali model. **Teruji** dan pesan **Koneksi berhasil** berarti model sudah menjawab uji coba dengan event fiktif.
-4. Kembali ke **Assistant**, masukkan log VPN tadi, lalu klik **Tanya AI**. Coba tanyakan *“Login VPN berhasil jam 02.14 WIB. Apa yang perlu dicek sebelum eskalasi?”*
-5. Klik tombol kirim. Periksa cuplikan bukti yang akan dipakai, lalu klik **Kirim ke Ollama**. Cocokkan jawabannya dengan bukti sebelum memilih **Tambahkan ke draft**.
+1. Jalankan [Ollama](https://ollama.com/download) di komputer yang sama. Buka **NgabPamSec → Tanya AI**.
+2. Pilih model di atas percakapan. Kalau Ollama baru dibuka, tunggu sebentar atau klik **Cek ulang**. Klik **Tes & pakai** jika diminta.
+3. Kalau belum punya model, buka **Rekomendasi model**, sesuaikan RAM dan beban kerja, lalu pilih model untuk di-download.
+4. Pilih prompt atau langsung ketik pertanyaan. Kamu bisa melampirkan file, memilih bukti dari laporan, atau menyertakan SOP sebagai konteks.
 
-<p align="center">
-  <a href="assets/v4.0/koneksi-ollama.png"><img src="assets/v4.0/koneksi-ollama.png" width="31%" alt="Pengaturan Ollama dengan model llama3.2:3b dan status Teruji"></a>
-  <a href="assets/v4.0/konteks-ollama.png"><img src="assets/v4.0/konteks-ollama.png" width="31%" alt="Preview cuplikan bukti sebelum dikirim ke Ollama"></a>
-  <a href="assets/v4.0/tanya-ai.png"><img src="assets/v4.0/tanya-ai.png" width="31%" alt="Jawaban AI tentang verifikasi login VPN di luar jam kerja"></a>
-</p>
+Ekstensi terhubung ke Ollama di `http://127.0.0.1:11434`. Tidak perlu menjalankan terminal, Node.js, atau launcher tambahan. Download model membutuhkan internet. Siapkan model di komputer sebelum bekerja offline.
 
-Klik gambar untuk memperbesar. Model teks memakai hasil OCR yang sudah kamu cek. Untuk beberapa pertanyaan seperti contoh VPN, model memilih prioritas pemeriksaan dan aplikasi menyusun jawaban dari bukti serta panduan yang tersedia. Untuk bertanya dengan format sendiri, buka **Library → Prompt → Prompt baru**.
+## Coba log dummy
 
-<details>
-<summary>Belum punya Ollama atau model?</summary>
+Buka [windows-security.csv](contoh/v4.2.1/windows-security.csv), lalu klik **Download raw file** di GitHub.
 
-Instal [Ollama untuk Windows](https://ollama.com/download/windows) lalu buka aplikasinya. NgabPamSec tidak menyertakan Ollama atau file model. Untuk menyiapkan [Llama 3.2 3B](https://ollama.com/library/llama3.2:3b) yang dipakai di contoh, jalankan perintah ini di PowerShell saat terhubung ke internet.
+### 1. Tanya AI
 
-```powershell
-ollama pull llama3.2:3b
-ollama ls
-```
+Lampirkan CSV di chat. Coba dua pertanyaan ini secara berurutan.
 
-Setelah model muncul di daftar, kembali ke **Pilih model → Cari model**. Lihat [panduan Windows](https://docs.ollama.com/windows) dan [referensi perintah Ollama](https://docs.ollama.com/cli) jika perlu.
+> Di CSV ini, login yang gagal terjadi di satu akun atau beberapa akun? Sebutkan juga IP sumbernya.
 
-</details>
+> Bantu ringkas buat operan shift. Cukup satu kalimat berisi jumlah login gagal, akun yang terlibat dan IP sumber. Pakai data dari CSV saja.
 
-<details>
-<summary>Model belum muncul atau Uji AI gagal?</summary>
+CSV memuat **6 login gagal pada 6 akun berbeda** dari `192.0.2.1`, mulai pukul 12.00 hingga 12.05 UTC. Tidak ada login sukses di file ini. Buka chat baru dan ulangi pertanyaan dengan [CSV satu akun](contoh/v4.2.1/satu-akun.csv). Jumlah login gagal dan IP sumber tetap sama, tapi kali ini keenamnya terjadi pada `lab-user-01`.
 
-- **Cek layanan.** Buka `http://127.0.0.1:11434/api/tags` di browser. Jika halaman tidak terbuka, pastikan Ollama berjalan. Jika daftar kosong, siapkan model lokal dulu. [Dokumentasi daftar model](https://docs.ollama.com/api/tags).
-- **Cek cara membuka aplikasi.** Browser bisa membatasi koneksi dari file HTML. Pakai `NgabPamSec.exe` dari ZIP. Launcher memakai `127.0.0.1` di port `18735` atau `18736`. API Ollama tetap di port `11434`.
-- **Cek model.** Pilih model teks yang terpasang di PC. Jika sebelumnya memilih **Tanpa AI**, buka **Pilih model → Cari model** lagi. Saat berganti model, ulangi **Uji AI**.
-- **Jika launcher dibatasi kantor**, ikuti kebijakan TI. OCR, laporan, masking, dan pengujian rule tetap bisa dipakai melalui file HTML.
+Klik ikon di sebelah logo untuk menciutkan sidebar. Buka kembali untuk mencari percakapan dalam sesi yang sama. Label sumber di bawah jawaban menunjukkan nama model, **Parser**, atau **Referensi WAF**, sesuai cara jawaban dibuat.
 
-</details>
+### 2. Buat draft laporan
 
-## Fitur
+Di **Laporan**, klik **Pilih file** dan masukkan CSV yang sama. Pilih prompt **Serah terima shift** dan format **Ringkasan shift**, lalu klik **Buat laporan dengan AI**. Untuk log berupa teks, tempel di halaman awal dan tekan **Ctrl+Enter** setelah model siap.
 
-| Menu | Yang bisa kamu lakukan |
+![Contoh operan shift yang sudah diedit di kolom draft laporan dengan enam login gagal dan dua langkah verifikasi.](assets/v4.2.1/laporan.png)
+
+*Contoh setelah review. Draft awal dari model menyebut ada serangan. Di sini kesimpulannya sudah dikoreksi karena CSV hanya menunjukkan enam login gagal. Penyebabnya masih perlu dicek.*
+
+Prompt mengatur tugas AI. Format output mengatur susunan hasil. Tersedia **10 prompt laporan dan 14 format bawaan**. Buka **Kelola prompt → Duplikat** untuk membuat versi sendiri atau **Kelola template** untuk menyesuaikan format tim.
+
+Cek jumlah event, waktu, identitas, dan kesimpulan sebelum menyalin atau mengekspor draft ke TXT atau PDF. Jawaban di chat tidak otomatis mengubah laporan.
+
+### 3. Cek kronologi dan indikator
+
+Buka **Tools → Timeline** untuk membandingkan waktu tiap event. Di **IOC**, kamu bisa memeriksa IP, domain, URL dan hash. Kemunculan indikator di log saja belum membuktikan aktivitas berbahaya.
+
+![Timeline memperlihatkan enam event Windows Security dari CSV dummy.](assets/v4.2.1/timeline.png)
+
+**Tools** juga menyediakan pencarian MITRE ATT&CK dan **Rule Builder** untuk membuat serta menguji rule sendiri. **Katalog Sigma** berisi indeks nama file rule [SigmaHQ](https://github.com/SigmaHQ/sigma/tree/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules). Membuka isi rule di GitHub membutuhkan internet. Katalog tidak menjalankan semua rule terhadap log.
+
+## MBG di menu Masking
+
+Fitur **Masking Bukti Gratis** menyamarkan data sensitif secara otomatis atau manual. Coba [contoh log masking](contoh/v4.2.1/masking-demo.log) dan perhatikan IP sumber yang sama di kedua event. Nilai yang sama mendapat alias yang konsisten. Gunakan **Restore** untuk memulihkan teks selama mapping masih tersedia di sesi tersebut.
+
+![Masking menampilkan teks asli dan hasil penyamaran data dummy berdampingan.](assets/v4.2.1/masking.png)
+
+## Input yang didukung
+
+| Jenis bukti | Cara pakai |
 | --- | --- |
-| **Assistant** | Tempel log, upload file, jalankan OCR, buat draft laporan, atau diskusikan bukti lewat **SOC Triage**, **Jelaskan alert**, dan **Langkah investigasi**. |
-| **Investigation** | Cek cakupan data, ekstrak IOC seperti IP, domain, URL, dan hash, lalu lihat urutan event di **Timeline**. |
-| **Investigation → MITRE & Rule Builder** | Telusuri ATT&CK Enterprise, Mobile dan ICS versi 20.2. Uji custom rule pada bukti aktif atau log uji. Periksa dukungan field dan uji ulang hasil ekspor di SIEM tujuan. |
-| **Library** | Kelola prompt, template laporan, dan referensi alert tim. Ekspor konfigurasi sebelum pindah browser atau perangkat. |
-| **Masking** | Samarkan nilai sensitif, periksa hasilnya, dan kembalikan alias dari balasan yang ditempel ke sesi yang sama. |
-
-## Masking
-
-Laporan internal bisa memakai data asli. Jika kamu perlu membagikan cuplikan bukti, buka **Masking**, masukkan log, lalu bandingkan **Teks sumber** dan **Hasil masking**. Tambahkan masking manual untuk nama atau informasi sensitif yang terlewat.
-
-![Perbandingan log asli dan hasil masking. Username dan dua alamat IP diganti dengan alias.](assets/v4.0/masking-desktop.png)
-
-**Untuk screenshot, masking hanya berlaku pada teks hasil OCR. Gambar asli tetap memuat data semula.**
-
-Jika kebijakan kantor mengizinkan penggunaan AI cloud, buka **AI cloud manual**. Pilih field, buat ekspor, lalu cek setiap nilai sebelum menyalinnya sendiri ke layanan tujuan. Tempel balasan kembali ke sesi yang sama, pilih **Cek alias**, lalu **Kembalikan nilai asli**. Jangan bagikan file mapping karena berisi nilai asli.
+| CSV, TSV, XLSX, XLS | Pilih sheet dan baris header jika perlu. Gunakan **Mapping kolom** untuk menyesuaikan hasil ekspor SIEM. |
+| JSON, JSONL, NDJSON, LOG, TXT, Syslog, CEF, LEEF, MD, YAML, XML | Impor file atau tempel teks. Cek field yang terbaca. Untuk JSON bertingkat, bedakan waktu alert dan waktu setiap event. |
+| DOCX, EML, MSG, PDF digital | Aplikasi mengambil teks yang terbaca. Lampiran email dan halaman hasil scan tanpa teks tidak ikut diproses. |
+| Screenshot dan foto | Gunakan OCR di **Masking** atau **Tanya AI**. Untuk laporan, gunakan log, teks atau file yang bisa dibaca. |
 
 <details>
-<summary>Lihat screenshot lainnya</summary>
+<summary>Batas impor dan kualitas jawaban</summary>
 
-![Assistant dengan prompt SOC Triage dan contoh log VPN.](assets/v4.0/assistant-home.png)
+Satu laporan menampung hingga 20 sumber dengan total teks maksimal 2 MiB dan 2 juta karakter. Batas dokumen dan Excel adalah 8 MiB per file, dengan maksimal 10.000 baris data per sheet.
 
-<p align="center">
-  <a href="assets/v4.0/soc-triage.png"><img src="assets/v4.0/soc-triage.png" width="31%" alt="Input log dengan prompt SOC Triage"></a>
-  <a href="assets/v4.0/laporan.png"><img src="assets/v4.0/laporan.png" width="31%" alt="Draft laporan dengan template Triage VPN"></a>
-  <a href="assets/v4.0/masking.png"><img src="assets/v4.0/masking.png" width="31%" alt="Perbandingan teks sebelum dan sesudah masking"></a>
-</p>
+Model punya batas konteks sendiri. Jika tersedia opsi **Gunakan sampel**, periksa jumlah baris yang akan dibaca sebelum menyetujuinya. Persempit rentang log jika seluruh bukti perlu ditinjau. Untuk JSON dengan hingga 32 event di `correlated_events`, aplikasi mengambil kronologi dan indikator dari field sumber. Model menulis narasinya. Periksa hasil AI dan OCR karena keduanya bisa salah.
 
 </details>
 
-## Privasi
+## Privasi dan update
 
-- **Bukti dan laporan.** Arsip `.ngab.json` tidak dienkripsi dan bisa menyertakan seluruh workbook, termasuk sheet lain. Simpan di lokasi internal yang diizinkan. Chat dan mapping alias tidak ikut disimpan di arsip.
-- **Penyimpanan browser.** Prompt, template, referensi, dan rule custom bisa tersimpan di profil browser. Hindari menyimpan token, password, atau data insiden di dalamnya.
-- **Koneksi.** NgabPamSec memeriksa Ollama di komputer sendiri. Pilih **Tanpa AI** untuk mematikan deteksi otomatis. Untuk lingkungan yang mewajibkan isolasi, cek juga [pengaturan cloud Ollama](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) dan kebijakan jaringan kantor.
-- **Web.** Pencarian bersifat opsional. Setelah kamu menyetujui kueri, situs pencarian terbuka di tab baru. Gunakan istilah publik saja. Hasilnya tidak otomatis masuk ke AI.
-
-## Verifikasi dan source code
-
-Di ZIP aplikasi, buka `MULAI-DI-SINI.txt` untuk panduan singkat, `HASIL-UJI.md` untuk cakupan tes, dan `source/README.md` untuk build serta pengujian. Lisensi komponen pihak ketiga ada di `THIRD-PARTY-NOTICES.txt` dan `source/data/ATTACK-LICENSE.txt`.
+- Bukti yang kamu pilih untuk laporan dan chat bisa diproses oleh Ollama **tanpa masking otomatis**. Jika perlu menyamarkan data, gunakan hasil dari menu Masking dan cek ulang sebelum dibagikan.
+- Gunakan **Simpan arsip** sebelum menutup atau me-refresh tab. Arsip dapat berisi bukti asli. Riwayat chat dan mapping alias hanya tersedia dalam sesi berjalan.
+- Jika pindah dari HTML, ekspor data tim terlebih dahulu dan impor kembali di ekstensi. Simpan arsip asli karena draft versi lama tidak otomatis dianggap hasil AI.
+- Untuk memperbarui ekstensi, tutup tab NgabPamSec setelah menyimpan pekerjaan. Perbarui isi folder instalasi yang sama lalu klik **Reload** di halaman ekstensi.
 
 <details>
-<summary>Cek SHA-256 file v4.0</summary>
+<summary>Izin ekstensi</summary>
 
-Dari folder download di PowerShell, jalankan perintah untuk file yang kamu unduh.
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\NgabPamSec-v4.0.html
-Get-FileHash -Algorithm SHA256 -LiteralPath .\NgabPamSec-v4.0.zip
-```
-
-```text
-6dc7d10000a79580e1e191a0d40f6f2d0c3959627ae6f5711f04a41f0b3d0175  NgabPamSec-v4.0.html
-6b01dbb151ce0352cfdb53c30825c104e589fae2270aa85db1b43a628ffbd831  NgabPamSec-v4.0.zip
-```
+Izin host mencakup `http://127.0.0.1/*`. Koneksi aplikasi ke Ollama dibatasi ke port `11434`. Izin `declarativeNetRequestWithHostAccess` digunakan untuk menghapus header `Origin` pada permintaan POST dari ekstensi ini ke `/api/show`, `/api/chat` dan `/api/pull` di alamat Ollama tersebut. Ekstensi tidak memasang script di situs yang kamu kunjungi atau meminta izin membaca riwayat browser.
 
 </details>
 
-## Feedback
+## Source dan feedback
 
-Kalau menemukan bug, buka [Issues](https://github.com/GetHy12/NgabPamSec/issues) dan sertakan versi aplikasi, browser, langkah reproduksi, serta data fiktif. Hindari mengunggah bukti perusahaan, kredensial, atau arsip insiden.
+Di [paket source](https://github.com/GetHy12/NgabPamSec/releases/download/v4.2.1/NgabPamSec-v4.2.1-Source.zip), buka `source/README.md` untuk build, `PROMPT-LAPORAN.md` untuk instruksi bawaan, `HASIL-UJI.md` untuk pengujian dan `THIRD-PARTY-NOTICES.txt` untuk atribusi komponen.
+
+Kalau menemukan bug, buka [Issues](https://github.com/GetHy12/NgabPamSec/issues). Sertakan versi browser, langkah untuk mengulang masalah dan data dummy. Hindari mengunggah log kantor, token atau arsip insiden asli.
